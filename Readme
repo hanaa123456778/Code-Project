@@ -1,0 +1,9 @@
+Buffer Handling: Added cin.ignore() after reading the ID. This is crucial when using getline() because it prevents the program from skipping the "Title" input.
+User Feedback: Added clear messages for when the library is empty or when a search fails.
+Clean Formatting: Used simple separators (---) to make the console output easier to read.
+📖 Quick Guide
+Add (1): Type the ID (integer), the Title (can include spaces), and the Price (decimal).
+Display (2): Shows a clean list of everything you've entered.
+Search (3): Enter the ID, and it will loop through the array to find a match.
+Exit (4): Safely closes the application.
+Tip: Since this uses a Global Array, the data stays while the program is running but resets when you close it. To save data permanently, the next step would be "File Handling" (fstream).
