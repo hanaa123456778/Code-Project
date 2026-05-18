@@ -1,9 +1,62 @@
-Buffer Handling: Added cin.ignore() after reading the ID. This is crucial when using getline() because it prevents the program from skipping the "Title" input.
-User Feedback: Added clear messages for when the library is empty or when a search fails.
-Clean Formatting: Used simple separators (---) to make the console output easier to read.
-📖 Quick Guide
-Add (1): Type the ID (integer), the Title (can include spaces), and the Price (decimal).
-Display (2): Shows a clean list of everything you've entered.
-Search (3): Enter the ID, and it will loop through the array to find a match.
-Exit (4): Safely closes the application.
-Tip: Since this uses a Global Array, the data stays while the program is running but resets when you close it. To save data permanently, the next step would be "File Handling" (fstream).
+# 📚 Library Management System
+
+A simple console-based Library Management System written in **C++**, designed to manage a collection of books with basic CRUD-like operations.
+
+## 🚀 Features
+
+- ➕ **Add Books** — Add new books with ID, title, and price
+- 📋 **Display All Books** — View the full list of books in the library
+- 🔍 **Search by ID** — Find a specific book using its unique ID
+- 🚪 **Exit** — Gracefully close the program
+
+## 🛠️ Tech Stack
+
+- **Language:** C++
+- **Standard Libraries:** `<iostream>`, `<string>`
+- **Data Structure:** Array of structs (`Book[]`)
+
+---
+
+## 📁 Project Structure
+
+```
+library-management/
+└── main.cpp       # Main source file (all logic included)
+
+## ⚙️ How to Compile & Run
+
+### Using g++:
+```bash
+g++ main.cpp -o library
+./library
+```
+
+### Using an IDE:
+Open `main.cpp` in any C++ IDE (VS Code, Code::Blocks, CLion) and run directly.
+
+---
+
+## 🖥️ Program Menu
+
+```
+--- Library Management System ---
+1. Add Book
+2. Display All Books
+3. Search by ID
+4. Exit
+Enter your choice:
+
+## 📌 Limitations
+
+- Maximum of **100 books** can be stored (defined by `MAX_BOOKS`)
+- Data is **not saved** between sessions (no file I/O)
+- Search is available by **ID only**
+
+## 🔮 Possible Future Improvements
+
+- [ ] Save/load books from a file
+- [ ] Delete or update book records
+- [ ] Search by title or price range
+- [ ] Use dynamic memory (vectors) instead of fixed arrays
+
+
