@@ -18,4 +18,3 @@ g++ main.cpp -o library
 ## Notes
 - Max capacity: 100 books
 - No file saving — data resets on exit
-- Built as a learning project using structs, arrays, and control flow in C++
