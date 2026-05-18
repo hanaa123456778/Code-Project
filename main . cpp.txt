@@ -1,0 +1,86 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// 1. تعريف الـ Structure لتمثيل الكتاب
+struct Book {
+    int id;
+    string title;
+    double price;
+};
+
+// تعريف الثوابت
+const int MAX_BOOKS = 100;
+Book library[MAX_BOOKS];
+int bookCount = 0;
+
+// 2. دالة لإضافة كتاب جديد
+void addBook() {
+    if (bookCount < MAX_BOOKS) {
+        cout << "Enter Book ID: ";
+        cin >> library[bookCount].id;
+        cin.ignore(); // لتنظيف الـ buffer قبل قراءة النص
+        cout << "Enter Book Title: ";
+        getline(cin, library[bookCount].title);
+        cout << "Enter Price: ";
+        cin >> library[bookCount].price;
+        
+        bookCount++;
+        cout << "Book added successfully!\n";
+    } else {
+        cout << "Library is full!\n";
+    }
+}
+
+// 3. دالة لعرض جميع الكتب
+void displayBooks() {
+    if (bookCount == 0) {
+        cout << "No books in the library.\n";
+        return;
+    }
+    cout << "\n--- Library Books ---\n";
+    for (int i = 0; i < bookCount; i++) {
+        cout << "ID: " << library[i].id << " | Title: " << library[i].title << " | Price: $" << library[i].price << endl;
+    }
+}
+
+// 4. دالة البحث عن كتاب بواسطة المعرف (ID)
+void searchBook() {
+    int searchId;
+    cout << "Enter Book ID to search: ";
+    cin >> searchId;
+    
+    for (int i = 0; i < bookCount; i++) {
+        if (library[i].id == searchId) {
+            cout << "Found! Title: " << library[i].title << " | Price: $" << library[i].price << endl;
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
+int main() {
+    int choice;
+
+    // 5. الحلقة الرئيسية (Control Structure)
+    do {
+        cout << "\n--- Library Management System ---\n";
+        cout << "1. Add Book\n";
+        cout << "2. Display All Books\n";
+        cout << "3. Search by ID\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addBook(); break;
+            case 2: displayBooks(); break;
+            case 3: searchBook(); break;
+            case 4: cout << "Exiting program...\n"; break;
+            default: cout << "Invalid choice! Try again.\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
